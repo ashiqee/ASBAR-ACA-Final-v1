@@ -75,7 +75,7 @@ const BecomeTutor: React.FC<BecomeTutorProps> = ({ onNavigate }) => {
       <section className="px-6 max-w-7xl mx-auto mb-24">
         <div className="rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white relative">
           <img 
-            src="https://images.unsplash.com/photo-1577891729319-82439e4f6d51?auto=format&fit=crop&q=80&w=1600" 
+            src="https://www.tarteelequran.com/wp-content/uploads/2025/12/Learn-Islamic-Studies-Online-for-kids-and-Adults.png" 
             className="w-full h-[500px] object-cover" 
             alt="Teacher in classroom" 
           />
@@ -129,7 +129,7 @@ const BecomeTutor: React.FC<BecomeTutorProps> = ({ onNavigate }) => {
           </div>
           <div className="relative">
             <img 
-              src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800" 
+              src="https://super-muslim.com/wp-content/uploads/2026/02/Super-1-2.jpg" 
               className="rounded-[3rem] shadow-2xl border-4 border-white" 
               alt="Requirements" 
             />

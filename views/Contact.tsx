@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Mail, MapPin, Phone, Clock, Send } from 'lucide-react';
 
@@ -15,19 +14,50 @@ const Contact: React.FC<ContactProps> = ({ onNavigate }) => {
     reason: '',
     message: ''
   });
+  
+  // Add state for loading and status messages
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    alert('Thank you for contacting us! We will get back to you soon.');
-    setFormData({
-      name: '',
-      email: '',
-      whatsapp: '',
-      country: '',
-      reason: '',
-      message: ''
-    });
+    setIsSubmitting(true);
+    setStatus(null);
+
+    try {
+      // Send data to backend
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+
+      console.log(response, "Log check");
+      
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatus('Success! We will get back to you soon.');
+        setFormData({
+          name: '',
+          email: '',
+          whatsapp: '',
+          country: '',
+          reason: '',
+          message: ''
+        });
+      } else {
+        setStatus('Failed to send message. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      setStatus('An error occurred. Please check your connection.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -47,6 +77,14 @@ const Contact: React.FC<ContactProps> = ({ onNavigate }) => {
       <section className="px-6 max-w-3xl mx-auto mb-20 w-full">
         <div className="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
           <form onSubmit={handleSubmit} className="space-y-6">
+            
+            {/* Status Message Display */}
+            {status && (
+              <div className={`p-4 rounded-xl text-center font-medium ${status.includes('Success') ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
+                {status}
+              </div>
+            )}
+
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700 ml-1">Full Name</label>
               <input
@@ -129,10 +167,11 @@ const Contact: React.FC<ContactProps> = ({ onNavigate }) => {
 
             <button
               type="submit"
-              className="w-full gradient-bg text-white py-5 rounded-2xl font-bold text-lg shadow-xl hover:scale-[1.02] transition-transform flex items-center justify-center space-x-2"
+              disabled={isSubmitting}
+              className="w-full gradient-bg text-white py-5 rounded-2xl font-bold text-lg shadow-xl hover:scale-[1.02] transition-transform flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Send className="h-5 w-5" />
-              <span>Submit</span>
+              <span>{isSubmitting ? 'Sending...' : 'Submit'}</span>
             </button>
 
             <p className="text-center text-slate-400 text-[10px] leading-relaxed">
@@ -151,7 +190,7 @@ const Contact: React.FC<ContactProps> = ({ onNavigate }) => {
             </div>
             <div>
               <h4 className="font-bold text-slate-900">Email Us</h4>
-              <p className="text-sm text-slate-500">support@asbaracademy.com</p>
+              <p className="text-sm text-slate-500">asbar.academy.bd@gmail.com</p>
             </div>
           </div>
 
