@@ -5,7 +5,7 @@ export const MOCK_USERS: User[] = [
   {
     id: 'u1',
     name: 'Ahmed Khan',
-    email: 'student@deenimadrasa.com',
+    email: 'student@asbaracademy.com',
     role: UserRole.STUDENT,
     location: { city: 'London', state: 'England', country: 'UK' },
     interests: ['Quran', 'Islamic Studies'],
@@ -15,7 +15,7 @@ export const MOCK_USERS: User[] = [
   {
     id: 't1',
     name: 'Maulana Hasibur Rahman',
-    email: 'teacher@deenimadrasa.com',
+    email: 'teacher@asbaracademy.com',
     role: UserRole.TEACHER,
     location: { city: 'Dhaka', state: 'Dhaka', country: 'Bangladesh' },
     expertise: ['Hafiz', 'Maulana', 'Mufti', 'Quran'],
@@ -26,7 +26,7 @@ export const MOCK_USERS: User[] = [
   {
     id: 't2',
     name: 'Mohammad Al-Arabi',
-    email: 'teacher2@deenimadrasa.com',
+    email: 'teacher2@asbaracademy.com',
     role: UserRole.TEACHER,
     location: { city: 'Cairo', state: 'Cairo', country: 'Egypt' },
     expertise: ['Hafiz', 'Arabic Grammar'],
@@ -37,7 +37,7 @@ export const MOCK_USERS: User[] = [
   {
     id: 'u3',
     name: 'Academy Admin',
-    email: 'admin@deenimadrasa.com',
+    email: 'admin@asbaracademy.com',
     role: UserRole.ADMIN,
     avatar: 'https://i.pravatar.cc/150?u=admin'
   }

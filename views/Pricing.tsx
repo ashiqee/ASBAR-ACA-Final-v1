@@ -66,7 +66,7 @@ const Pricing: React.FC<PricingProps> = ({ onNavigate, content }) => {
 
   const FAQS = content?.faqs || {
     'General': [
-      { q: "What is Deeni Madrasa?", a: "Deeni Madrasa is a global online Islamic academy providing structured Quran and Islamic studies for all ages." },
+      { q: "What is Asbar Academy?", a: "Asbar Academy is a global online Islamic academy providing structured Quran and Islamic studies for all ages." },
       { q: "Who can join your programs?", a: "Our programs are open to children, adults, and new Muslims from all backgrounds." }
     ],
     'Courses': [
@@ -82,7 +82,7 @@ const Pricing: React.FC<PricingProps> = ({ onNavigate, content }) => {
       { q: "What is the virtual classroom like?", a: "It's a custom-built, interactive environment designed specifically for effective Quran learning." }
     ],
     'Pricing & Payment': [
-      { q: "How are the fees structured at Deeni Madrasa?", a: "We don't charge per class. The cost depends on the class length and how many times per week you choose. Payments can be made monthly or quarterly." },
+      { q: "How are the fees structured at Asbar Academy?", a: "We don't charge per class. The cost depends on the class length and how many times per week you choose. Payments can be made monthly or quarterly." },
       { q: "Do you offer discounts for siblings?", a: "Yes, we offer a sibling discount where we combine the total classes per week for a lower per-class rate." },
       { q: "What is the Refer-a-Friend program?", a: "Our referral program gives your friend a 50% discount on their first month, and you gain spiritual rewards." },
       { q: "How do quarterly payments work?", a: "Quarterly payments allow you to pay for three months at once, saving you around 5-6%." },
@@ -106,7 +106,7 @@ const Pricing: React.FC<PricingProps> = ({ onNavigate, content }) => {
 
   const referAFriend = content?.referAFriend || {
     title: "Share the Gift of Qur'an – Refer a Friend",
-    description: "Invite a family you know to join Deeni Madrasa. They will enjoy a 50% discount in their first month of classes. By referring them, you gain the reward of guiding another family towards Qur'an and Islamic learning, In shaa Allah."
+    description: "Invite a family you know to join Asbar Academy. They will enjoy a 50% discount in their first month of classes. By referring them, you gain the reward of guiding another family towards Qur'an and Islamic learning, In shaa Allah."
   };
 
   const plans = getPlans();
@@ -230,7 +230,7 @@ const Pricing: React.FC<PricingProps> = ({ onNavigate, content }) => {
             </p>
           </div>
           <a 
-            href={`https://wa.me/?text=${encodeURIComponent("Assalamu Alaikum, I found this amazing Online Islamic Academy called Deeni Madrasa. You should check it out! https://deenimadrasa.com")}`}
+            href={`https://wa.me/?text=${encodeURIComponent("Assalamu Alaikum, I found this amazing Online Islamic Academy called Asbar Academy. You should check it out! https://asbaracademy.com")}`}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-blue-800 text-white px-8 py-3 rounded-xl font-bold whitespace-nowrap hover:bg-blue-900 transition-colors inline-block"

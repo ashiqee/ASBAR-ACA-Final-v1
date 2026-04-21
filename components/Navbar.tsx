@@ -12,9 +12,9 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onNavigate, siteSettings }) => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
-  const logo = siteSettings?.logo || "Deeni Madrasa";
+  const logo = siteSettings?.logo || "Asbar Academy";
   const logoUrl = siteSettings?.logoUrl;
-  const name = siteSettings?.name || "Deeni Madrasa";
+  const name = siteSettings?.name || "Asbar Academy";
   const subline = siteSettings?.subline || "Online Islamic Academy";
 
   return (

@@ -151,7 +151,7 @@ const Contact: React.FC<ContactProps> = ({ onNavigate }) => {
             </div>
             <div>
               <h4 className="font-bold text-slate-900">Email Us</h4>
-              <p className="text-sm text-slate-500">support@deenimadrasa.com</p>
+              <p className="text-sm text-slate-500">support@asbaracademy.com</p>
             </div>
           </div>
 

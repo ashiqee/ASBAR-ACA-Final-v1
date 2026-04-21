@@ -272,7 +272,7 @@ app.post('/api/create-checkout-session', async (req, res) => {
 });
 
 app.get('/robots.txt', (req, res) => {
-  const baseUrl = process.env.APP_URL || 'https://deenimadrasa.com';
+  const baseUrl = process.env.APP_URL || 'https://asbaracademy.com';
   res.type('text/plain');
   res.send(`User-agent: *
 Allow: /
@@ -282,7 +282,7 @@ Sitemap: ${baseUrl}/sitemap.xml`);
 app.get('/sitemap.xml', async (req, res) => {
   try {
     const courses = await CourseModel.find();
-    const baseUrl = process.env.APP_URL || 'https://deenimadrasa.com';
+    const baseUrl = process.env.APP_URL || 'https://asbaracademy.com';
     
     let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

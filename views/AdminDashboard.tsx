@@ -103,14 +103,14 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   const [aboutForm, setAboutForm] = useState(pageContent?.about || {
     header: {
-      title: "About Deeni Madrasa",
-      description: "Deeni Madrasa is a center of Islamic learning, nurturing faith, discipline, and knowledge through Quranic teachings, Hadith studies, and moral guidance for students.",
-      subtext: "Deeni Madrasa is an educational project of Nextgen EdTech Services Limited, a registered company in Bangladesh.",
+      title: "About Asbar Academy",
+      description: "Asbar Academy is a center of Islamic learning, nurturing faith, discipline, and knowledge through Quranic teachings, Hadith studies, and moral guidance for students.",
+      subtext: "Asbar Academy is an educational project of Nextgen EdTech Services Limited, a registered company in Bangladesh.",
       image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1600"
     },
     whoWeAre: {
       title: "Who We Are",
-      description1: "Deeni Madrasa is a global online Islamic learning platform dedicated to making authentic Quranic and Islamic education accessible to every home. With students joining from across the world, we provide structured courses that combine traditional knowledge with modern, interactive teaching methods.",
+      description1: "Asbar Academy is a global online Islamic learning platform dedicated to making authentic Quranic and Islamic education accessible to every home. With students joining from across the world, we provide structured courses that combine traditional knowledge with modern, interactive teaching methods.",
       description2: "Our team of qualified teachers delivers personalized one-to-one sessions, small group classes, and comprehensive programs designed for children, adults, and new Muslims alike. Beyond teaching Quran and Islamic studies, we focus on tarbiyah (character building), nurturing faith, and instilling values that help our students live as practicing Muslims with sincerity, confidence, and kindness."
     }
   });
@@ -135,7 +135,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     },
     faqs: {
       'General': [
-        { q: "What is Deeni Madrasa?", a: "Deeni Madrasa is a global online Islamic academy providing structured Quran and Islamic studies for all ages." },
+        { q: "What is Asbar Academy?", a: "Asbar Academy is a global online Islamic academy providing structured Quran and Islamic studies for all ages." },
         { q: "Who can join your programs?", a: "Our programs are open to children, adults, and new Muslims from all backgrounds." }
       ],
       'Courses': [
@@ -151,7 +151,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         { q: "What is the virtual classroom like?", a: "It's a custom-built, interactive environment designed specifically for effective Quran learning." }
       ],
       'Pricing & Payment': [
-        { q: "How are the fees structured at Deeni Madrasa?", a: "We don't charge per class. The cost depends on the class length and how many times per week you choose. Payments can be made monthly or quarterly." },
+        { q: "How are the fees structured at Asbar Academy?", a: "We don't charge per class. The cost depends on the class length and how many times per week you choose. Payments can be made monthly or quarterly." },
         { q: "Do you offer discounts for siblings?", a: "Yes, we offer a sibling discount where we combine the total classes per week for a lower per-class rate." },
         { q: "What is the Refer-a-Friend program?", a: "Our referral program gives your friend a 50% discount on their first month, and you gain spiritual rewards." },
         { q: "How do quarterly payments work?", a: "Quarterly payments allow you to pay for three months at once, saving you around 5-6%." },
@@ -173,7 +173,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     },
     referAFriend: {
       title: "Share the Gift of Qur'an – Refer a Friend",
-      description: "Invite a family you know to join Deeni Madrasa. They will enjoy a 50% discount in their first month of classes."
+      description: "Invite a family you know to join Asbar Academy. They will enjoy a 50% discount in their first month of classes."
     }
   });
 
@@ -317,7 +317,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
          <div>
             <h1 className="text-4xl font-bold text-slate-900 mb-2">Admin Command Center</h1>
-            <p className="text-slate-500">Monitor and manage Deeni Madrasa's entire ecosystem.</p>
+            <p className="text-slate-500">Monitor and manage Asbar Academy's entire ecosystem.</p>
          </div>
          <div className="flex flex-wrap bg-slate-100 p-1.5 rounded-2xl gap-1">
             <button 
