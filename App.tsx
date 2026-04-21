@@ -377,7 +377,7 @@ const App: React.FC = () => {
     );
 
     if (currentView === 'become-tutor') return <BecomeTutor onNavigate={navigate} />;
-    if (currentView === 'home') return <Home onNavigate={navigate} featuredCourses={courses} content={pageContent.home} />;
+    if (currentView === 'home') return <Home onNavigate={navigate} featuredCourses={courses} content={pageContent.home} siteSettings={pageContent.settings} />;
     if (currentView === 'about') return <About onNavigate={navigate} content={pageContent.about} />;
     if (currentView === 'pricing') return <Pricing onNavigate={navigate} content={pageContent.pricing} />;
     if (currentView === 'contact') return <Contact onNavigate={navigate} />;
@@ -490,11 +490,11 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Toaster position="top-center" />
-      <Navbar user={currentUser} onLogout={handleLogout} onNavigate={navigate} />
+      <Navbar user={currentUser} onLogout={handleLogout} onNavigate={navigate} siteSettings={pageContent.settings} />
       <main className="flex-grow flex flex-col">
         {renderView()}
       </main>
-      <Footer onNavigate={navigate} />
+      <Footer onNavigate={navigate} siteSettings={pageContent.settings} />
       <WhatsAppButton />
     </div>
   );

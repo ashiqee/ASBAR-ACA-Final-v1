@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { User, UserRole } from '../types';
 import { LogOut, BookOpen, User as UserIcon, Menu, X, Bell } from 'lucide-react';
@@ -13,8 +12,9 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onNavigate, siteSettings }) => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
-  const logo = siteSettings?.logo || "AA";
-  const name = siteSettings?.name || "Asbar Academy";
+  const logo = siteSettings?.logo || "Deeni Madrasa";
+  const logoUrl = siteSettings?.logoUrl;
+  const name = siteSettings?.name || "Deeni Madrasa";
   const subline = siteSettings?.subline || "Online Islamic Academy";
 
   return (
@@ -25,12 +25,16 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onNavigate, siteSetting
           onClick={(e) => { e.preventDefault(); onNavigate('home'); }}
         >
           <a href="/" className="flex items-center space-x-3" onClick={(e) => e.preventDefault()}>
-            <div className="gradient-bg p-2 rounded-lg">
-               <span className="text-white font-serif font-bold text-xl">{logo}</span>
-            </div>
+            {logoUrl ? (
+              <img src={logoUrl} alt={name} className="h-16 w-auto object-contain" referrerPolicy="no-referrer" />
+            ) : (
+              <div className="gradient-bg p-2 rounded-lg">
+                 <span className="text-white font-serif font-bold text-xl">{logo.substring(0, 2).toUpperCase()}</span>
+              </div>
+            )}
             <div>
-              <span className="text-2xl font-bold text-slate-900 block leading-none">{name}</span>
-              <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{subline}</span>
+              <span className="text-2xl text-amber-300 font-bold block leading-none">{name}</span>
+              <span className="text-[8px] text-slate-500 font-bold uppercase tracking-widest">{subline}</span>
             </div>
           </a>
         </div>
@@ -53,7 +57,13 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onNavigate, siteSetting
                 }}
                 className="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-full transition-all"
               >
-                <img src={user.avatar} className="h-6 w-6 rounded-full border border-blue-200" alt="Avatar" />
+                {user.avatar ? (
+                  <img src={user.avatar} className="h-6 w-6 rounded-full border border-blue-200" alt="Avatar" referrerPolicy="no-referrer" />
+                ) : (
+                  <div className="h-6 w-6 rounded-full bg-slate-200 flex items-center justify-center border border-blue-200">
+                    <UserIcon className="h-3 w-3 text-slate-400" />
+                  </div>
+                )}
                 <span className="text-sm font-semibold text-slate-700">{(user.name || '').split(' ')[0]}</span>
               </button>
               <button onClick={onLogout} className="text-red-500 hover:text-red-600">

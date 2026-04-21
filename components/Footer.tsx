@@ -9,17 +9,22 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ onNavigate, siteSettings }) => {
   const logo = siteSettings?.logo || "AA";
+    const logoUrl = siteSettings?.logoUrl;
   const name = siteSettings?.name || "Asbar Academy";
 
   return (
     <footer className="bg-slate-900 text-white pt-24 pb-12 px-6">
       <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-20">
         <div className="space-y-8">
-          <div className="flex items-center space-x-3">
-            <div className="gradient-bg p-2 rounded-lg">
-              <span className="text-white font-serif font-bold text-xl">{logo}</span>
-            </div>
-            <span className="text-2xl font-bold serif">{name}</span>
+            <div className="flex items-center space-x-3">
+            {logoUrl ? (
+              <img src={logoUrl} alt={name} className="h-24 w-auto object-contain" referrerPolicy="no-referrer" />
+            ) : (
+              <div className="gradient-bg p-2 rounded-lg">
+                <span className="text-white font-serif font-bold text-xl">{logo.substring(0, 2).toUpperCase()}</span>
+              </div>
+            )}
+            <span className="text-2xl text-amber-300 font-bold serif">{name}</span>
           </div>
           <p className="text-slate-400 text-sm leading-relaxed">
             Empowering the next generation with authentic Quranic knowledge through modern technology.
@@ -74,7 +79,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate, siteSettings }) => {
                <span className="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center text-blue-400">
                  <Mail className="h-4 w-4" />
                </span>
-               <span>support@deenimadrasa.com</span>
+               <span>support@asbar.com</span>
             </li>
           </ul>
         </div>

@@ -8,12 +8,14 @@ interface HomeProps {
   onNavigate: (view: string) => void;
   featuredCourses: Course[];
   content?: any;
+  siteSettings?: any;
 }
 
-const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content }) => {
+const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content,siteSettings }) => {
   const [activeFAQ, setActiveFAQ] = useState<number | null>(0);
   const [activeTab, setActiveTab] = useState('Top Courses');
-
+const logo = siteSettings?.logo || "AA";
+    const logoUrl = siteSettings?.logoUrl;
   // Use dynamic content if available, otherwise use defaults
   const hero = content?.hero || {
     title: "Asbar Academy",
@@ -67,11 +69,19 @@ const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content }) => 
             <div className="space-y-4">
               <div className="flex items-center space-x-2 text-blue-600 font-bold tracking-widest uppercase text-xs">
                 <span className="h-px w-8 bg-blue-600"></span>
-                <span>Established 2020</span>
+                <span>Established 2026</span>
               </div>
-              <h1 className="text-6xl md:text-8xl font-bold text-slate-900 serif leading-[0.9] tracking-tight">
+
+              <div className='flex items-center gap-2'>
+              {  logoUrl && (
+              <img src={logoUrl} alt={"asbar"} className="md:h-40 h-20 w-auto object-contain" referrerPolicy="no-referrer" />
+            ) }
+
+            <h1 className="text-4xl md:text-7xl font-bold text-slate-900 serif leading-[0.9] tracking-tight">
                 {hero.title}
               </h1>
+              </div>
+              
               <p className="text-2xl font-medium text-slate-500 serif italic">{hero.subtitle}</p>
             </div>
             
@@ -111,7 +121,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content }) => 
             transition={{ duration: 1 }}
             className="relative"
           >
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-2 md:gap-6">
                <div className="space-y-6">
                   <img src={hero.image1} className="w-full h-80 object-cover rounded-[3rem] shadow-2xl border-8 border-white" alt="Collage 1" />
                   <img src={hero.image2} className="w-full h-64 object-cover rounded-[3rem] shadow-2xl border-8 border-white" alt="Collage 2" />
@@ -141,7 +151,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content }) => 
       <section id="features" className="py-32 bg-white px-6">
         <div className="max-w-7xl mx-auto space-y-20">
           <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <h2 className="text-5xl font-bold text-slate-900 serif leading-tight">
+            <h2 className="text-4xl font-bold text-slate-900 serif leading-tight">
               {content?.whyChoose?.title || "Why Choose Asbar Academy?"}
             </h2>
             <p className="text-slate-500">We combine traditional Islamic values with modern educational technology to provide the best learning experience.</p>
@@ -181,7 +191,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content }) => 
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div className="space-y-4">
-               <h2 className="text-5xl font-bold text-slate-900 serif">Our Courses</h2>
+               <h2 className="text-4xl font-bold text-slate-900 serif">Our Courses</h2>
                <p className="text-slate-500 max-w-md">Explore our thoughtfully designed courses, inspiring Islamic learning for all ages and levels.</p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -263,7 +273,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content }) => 
               <div className="p-4 rounded-2xl bg-slate-50">
                 {s.icon}
               </div>
-              <h3 className="text-5xl font-bold text-slate-900 serif">{s.value}</h3>
+              <h3 className="text-4xl font-bold text-slate-900 serif">{s.value}</h3>
               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em]">{s.label}</p>
             </div>
           ))}
@@ -274,7 +284,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content }) => 
       <section className="py-32 bg-white px-6">
         <div className="max-w-7xl mx-auto space-y-20">
           <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <h2 className="text-5xl font-bold text-slate-900 serif">Meet Our Tutors</h2>
+            <h2 className="text-4xl font-bold text-slate-900 serif">Meet Our Tutors</h2>
             <p className="text-slate-500">Our educators are chosen for their deep knowledge, teaching ability, and commitment to student growth.</p>
           </div>
 
@@ -310,7 +320,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, featuredCourses, content }) => 
       <section className="py-32 bg-[#fcfaf2] px-6">
         <div className="max-w-3xl mx-auto space-y-16">
           <div className="text-center space-y-4">
-             <h2 className="text-5xl font-bold text-slate-900 serif">Common Questions</h2>
+             <h2 className="text-4xl font-bold text-slate-900 serif">Common Questions</h2>
              <p className="text-slate-500">Everything you need to know about our academy and learning process.</p>
           </div>
 

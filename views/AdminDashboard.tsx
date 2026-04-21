@@ -1,7 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { User, Course, Stats, UserRole, CourseType, Lesson, Enrollment, Certificate } from '../types';
-import { Shield, TrendingUp, Users, BookOpen, AlertCircle, CheckCircle, XCircle, Search, Filter, Plus, Edit2, Trash2, X, ArrowUpDown, Video, Image as ImageIcon, FileText, Award, User2 } from 'lucide-react';
+import { Shield, TrendingUp, Users, BookOpen, AlertCircle, CheckCircle, XCircle, Search, Filter, Plus, Edit2, Trash2, X, ArrowUpDown, Video, Image as ImageIcon, FileText, Award, User as UserIcon } from 'lucide-react';
 
 interface AdminDashboardProps {
   stats: Stats;
@@ -75,7 +75,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [editingPage, setEditingPage] = useState<'home' | 'about' | 'pricing' | 'certificate' | 'settings'>('home');
   const [homeForm, setHomeForm] = useState(pageContent?.home || {
     hero: {
-      title: "Deeni Madrasa",
+      title: "Asbar Academy",
       subtitle: "An Online Islamic Academy",
       description: "A globally trusted online platform — delivering authentic Quran and Islamic education to kids, adults, and new Muslims through a structured, international-standard curriculum since 2020.",
       image1: "https://images.unsplash.com/photo-1594474038202-602923985794?auto=format&fit=crop&q=80&w=400",
@@ -84,7 +84,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       image4: "https://images.unsplash.com/photo-1621112904887-419379ce6824?auto=format&fit=crop&q=80&w=400",
     },
     whyChoose: {
-      title: "Why Choose Deeni Madrasa?",
+      title: "Why Choose Asbar Academy?",
       videoThumbnail: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1200"
     },
     tutors: [
@@ -95,8 +95,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   });
 
   const [settingsForm, setSettingsForm] = useState(pageContent?.settings || {
-    logo: "DM",
-    name: "Deeni Madrasa",
+    logo: "AS",
+    logoUrl: "",
+    name: "Asbar Academy",
     subline: "Online Islamic Academy"
   });
 
@@ -705,7 +706,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <img src={student.avatar} className="h-8 w-8 rounded-full" alt="" referrerPolicy="no-referrer" />
                         ) : (
                           <div className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center">
-                            <User2 className="h-4 w-4 text-slate-300" />
+                            <UserIcon className="h-4 w-4 text-slate-300" />
                           </div>
                         )}
                         <div>
@@ -1249,17 +1250,26 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               )}
 
-              {editingPage === 'settings' && (
+             {editingPage === 'settings' && (
                 <div className="space-y-10">
                    <div className="space-y-6">
-                      <h4 className="font-bold text-slate-900 border-b pb-2">Site Identity</h4>
-                      <div className="grid md:grid-cols-2 gap-6">
+                                   <div className="grid md:grid-cols-2 gap-6">
                          <div className="space-y-2">
-                            <label className="text-xs font-bold text-slate-500 uppercase">Site Logo (Short Name)</label>
+                            <label className="text-xs font-bold text-slate-500 uppercase">Site Logo (Text/Short Name)</label>
                             <input 
                               value={settingsForm.logo} 
                               onChange={(e) => setSettingsForm({...settingsForm, logo: e.target.value})}
                               className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none" 
+                              placeholder="e.g. DM"
+                            />
+                         </div>
+                         <div className="space-y-2">
+                            <label className="text-xs font-bold text-slate-500 uppercase">Site Logo Image URL</label>
+                            <input 
+                              value={settingsForm.logoUrl} 
+                              onChange={(e) => setSettingsForm({...settingsForm, logoUrl: e.target.value})}
+                              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none" 
+                              placeholder="https://..."
                             />
                          </div>
                          <div className="space-y-2">
