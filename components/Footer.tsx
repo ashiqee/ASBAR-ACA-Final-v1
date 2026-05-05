@@ -73,7 +73,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate, siteSettings }) => {
                <span className="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center text-blue-400">
                  <Phone className="h-4 w-4" />
                </span>
-               <span>+8801506655785</span>
+               <span>+8801346935334</span>
             </li>
             <li className="flex items-center space-x-3">
                <span className="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center text-blue-400">

@@ -12,6 +12,8 @@ interface CourseDetailProps {
 }
 
 const CourseDetail: React.FC<CourseDetailProps> = ({ course, currentUser, onEnroll, onNavigate }) => {
+ const phoneNumber = "+8801346935334";
+
   const isTeacherOrAdmin = currentUser?.role === UserRole.TEACHER || currentUser?.role === UserRole.ADMIN;
   useEffect(() => {
     // Update document title and meta tags for SEO
@@ -166,7 +168,7 @@ const CourseDetail: React.FC<CourseDetailProps> = ({ course, currentUser, onEnro
                 </button>
 
                 <button 
-                  onClick={() => window.open(`https://wa.me/yournumber?text=I'm interested in the course: ${course.title}`, '_blank')}
+                  onClick={() => window.open(`https://wa.me/${phoneNumber}?text=I'm interested in the course: ${course.title}`, '_blank')}
                   className="w-full bg-green-500 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:bg-green-600 transition-all flex items-center justify-center gap-2"
                 >
                   Register via WhatsApp

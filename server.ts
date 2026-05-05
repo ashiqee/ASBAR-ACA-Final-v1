@@ -9,11 +9,11 @@ import { UserModel, CourseModel, EnrollmentModel, CertificateModel, PageContentM
 import { UserRole } from './types';
 
 import path from 'path';
-import { fileURLToPath } from 'url';
+// import { fileURLToPath } from 'url';
 
-// ES Module fix for __dirname
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// // ES Module fix for __dirname
+// const __filename = fileURLToPath(import.meta.url);
+// const __dirname = path.dirname(__filename);
 
 const generateSlug = (text: string) => {
   return text

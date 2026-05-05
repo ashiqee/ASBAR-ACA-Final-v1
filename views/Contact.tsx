@@ -35,7 +35,7 @@ const Contact: React.FC<ContactProps> = ({ onNavigate }) => {
       });
 
 
-      console.log(response, "Log check");
+      
       
       const data = await response.json();
 
